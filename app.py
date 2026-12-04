@@ -1,6 +1,5 @@
 import streamlit as st
 import plotly.graph_objects as go
-from streamlit_effects import confetti, fireworks
 from streamlit_agraph import agraph, Node, Edge, Config
 
 from utils.db import (
@@ -207,7 +206,7 @@ def missao_do_dia():
                         novo["caixa"], novo["reputacao"], novo["estresse"])
         
         if acertou:
-            confetti(duration=2, key=f"acerto_{dia}")
+            st.balloons()
             st.success(feedback(True, sit["xp"], 5000, 5))
             st.caption(f"Sua fórmula: `{resposta}` → {res['valor']:.2f}")
         else:
